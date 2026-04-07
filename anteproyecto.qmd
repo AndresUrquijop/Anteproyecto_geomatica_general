@@ -1,0 +1,94 @@
+---
+title: "Anteproyecto - Detección de minería aluvial en el Bajo Cauca antioqueño"
+author: "Andres Jose Urquijo Parra"
+format: pdf
+bibliography: referencias.bib
+---
+
+# 1. Introducción
+
+La minería aluvial de oro constituye una de las principales actividades extractivas que generan transformaciones significativas en los ecosistemas tropicales, particularmente en regiones de alta biodiversidad y riqueza hídrica. En Colombia, esta actividad ha experimentado un crecimiento sostenido en las últimas décadas, impulsado tanto por dinámicas económicas como por procesos de informalidad e ilegalidad, lo que ha intensificado sus impactos ambientales y territoriales @murillo2016.
+
+La minería aluvial ha producido cambios visibles en la cobertura del suelo, incluyendo la deforestación, la remoción de sedimentos y la formación de cuerpos de agua artificiales, los cuales pueden ser detectados mediante sensores remotos @asner2013. Estas transformaciones alteran los sistemas ecológicos y generan afectaciones sobre la calidad del agua, la conectividad ecológica y los medios de vida de las comunidades locales.
+
+El uso de técnicas de teledetección ha demostrado ser una herramienta eficaz para el monitoreo de estos cambios, permitiendo analizar grandes extensiones de territorio mediante imágenes satelitales de alta resolución temporal y espacial. Plataformas como :contentReference[oaicite:1]{index=1} facilitan el acceso y procesamiento de estos datos a escala planetaria, integrando capacidades de análisis geoespacial y computación en la nube @gorelick2017.
+
+Asimismo, la incorporación de métodos de aprendizaje automático, como los algoritmos de Random Forest, ha permitido mejorar los procesos de clasificación de coberturas terrestres a partir de variables espectrales derivadas de sensores como Sentinel-2 @belgiu2016. Índices como el NDVI han sido ampliamente utilizados para caracterizar la vegetación y diferenciarla de otras coberturas, lo cual resulta clave en la identificación de áreas intervenidas por actividades mineras @ndvi.
+
+En este sentido, la integración de teledetección y aprendizaje automático representa una oportunidad para desarrollar metodologías reproducibles que permitan detectar y monitorear la minería aluvial de manera eficiente, contribuyendo a la gestión ambiental y al análisis territorial en regiones afectadas por esta problemática.
+
+# 2. Planteamiento del problema
+
+A pesar de la magnitud de los impactos generados por la minería aluvial en Colombia, la identificación y monitoreo de las áreas intervenidas continúa siendo un desafío desde el punto de vista técnico y metodológico. En regiones como el Bajo Cauca antioqueño, donde la actividad minera es intensa y dispersa, los métodos tradicionales de seguimiento basados en trabajo de campo resultan limitados debido a los costos, la accesibilidad y la extensión del territorio.
+
+En este contexto, aunque existen herramientas de teledetección que permiten identificar cambios en la cobertura del suelo, su uso sistemático aún presenta barreras asociadas a la complejidad técnica, la disponibilidad de datos procesados y la falta de metodologías estandarizadas que puedan ser replicadas en diferentes contextos. Adicionalmente, muchos estudios se han centrado en análisis específicos o de carácter académico, sin traducirse en flujos de trabajo accesibles y aplicables en entornos locales @gorelick2017.
+
+Por otro lado, si bien los algoritmos de aprendizaje automático han demostrado un alto potencial para la clasificación de coberturas terrestres, su implementación en estudios sobre minería aluvial en Colombia sigue siendo limitada, especialmente en enfoques que integren de manera efectiva datos satelitales y modelos predictivos @belgiu2016. Esto genera una brecha entre el desarrollo tecnológico disponible y su aplicación práctica en la gestión del territorio.
+
+En consecuencia, se hace necesario desarrollar metodologías que permitan integrar datos satelitales de libre acceso, como los proporcionados por Sentinel-2, con técnicas de aprendizaje automático, de manera que se facilite la detección de áreas afectadas por minería aluvial de forma reproducible, escalable y adaptable a diferentes regiones del país. Este enfoque no solo contribuiría al análisis territorial, sino que también fortalecería las capacidades de monitoreo ambiental en contextos de alta presión sobre los recursos naturales @murillo2016.
+
+
+# 3. Objetivo General
+
+Desarrollar un flujo de trabajo para la detección de áreas intervenidas por minería aluvial mediante imágenes satelitales y aprendizaje automático.
+
+
+# 4. Objetivos Específicos
+
+- Obtener imágenes satelitales usando Google Earth Engine  
+- Calcular índices espectrales (NDVI, NDWI)  
+- Construir un dataset de entrenamiento  
+- Entrenar un modelo en Python  
+- Evaluar los resultados  
+
+# 5. Metodología
+
+## 5.1 Diagrama metodológico
+
+![](mermaid-diagram.png){fig-align="center" width=100%}
+
+La presente investigación se desarrolla bajo un enfoque cuantitativo basado en el análisis de imágenes satelitales y la aplicación de algoritmos de aprendizaje automático para la detección de áreas intervenidas por minería aluvial. La metodología integra herramientas de teledetección y procesamiento de datos en un flujo reproducible.
+
+## 5.2 Área de estudio
+
+El área de estudio es caracterizada por una alta actividad de minería aluvial, lo que la convierte en un caso relevante para el análisis de transformaciones del territorio.
+
+## 5.3 Adquisición de datos
+
+Se utilizarán imágenes satelitales del sensor Sentinel-2, disponibles a través de :contentReference[oaicite:1]{index=1}, lo que permite el acceso a series temporales de alta resolución espacial y temporal. Estas imágenes serán filtradas por cobertura de nubes y procesadas para obtener composiciones representativas del área de estudio @gorelick2017.
+
+## 5.4 Procesamiento de datos
+
+A partir de las imágenes seleccionadas, se calcularán índices espectrales como el NDVI, el cual permite identificar la cobertura vegetal, y el NDWI, útil para la detección de cuerpos de agua. Estos índices han sido ampliamente utilizados en estudios de teledetección para la caracterización de coberturas terrestres @ndvi.
+
+## 5.5 Construcción del dataset
+
+Los valores espectrales y los índices derivados serán exportados a formato tabular (CSV) para su posterior análisis. Este dataset incluirá variables predictoras (bandas espectrales e índices) y una variable objetivo correspondiente a la clasificación de áreas intervenidas y no intervenidas.
+
+## 5.6 Modelado
+
+Se implementará un modelo de clasificación supervisada basado en el algoritmo Random Forest, reconocido por su robustez y eficiencia en el análisis de datos geoespaciales @belgiu2016. El modelo será entrenado utilizando el lenguaje Python y la librería scikit-learn.
+
+## 5.7 Evaluación
+
+El desempeño del modelo será evaluado mediante métricas como la precisión (accuracy), permitiendo validar su capacidad para clasificar correctamente las áreas de interés.
+
+## 5.8 Integración del flujo de trabajo
+
+El flujo metodológico integra la obtención de datos en Google Earth Engine con su procesamiento y modelado en Python, permitiendo una aproximación reproducible y escalable para la detección de minería aluvial.
+
+# 6. Resultados esperados
+
+- Dataset de entrenamiento  
+- Modelo funcional  
+- Identificación preliminar de minería  
+- Repositorio reproducible  
+
+# 7. Herramientas
+
+- Google Earth Engine  
+- Python  
+
+
+# Referencias
+
